@@ -1,0 +1,204 @@
+{
+  "_comment": "ABRA-GW Run 6 detector configuration. All SI units unless noted. Sources: thesis Table 4.1 (p.53), Chapter 6.",
+
+  "detector_name": "ABRA-GW Run 6",
+
+  "magnet": {
+    "R_in": {
+      "value": 0.030,
+      "units": "m",
+      "description": "Magnet inner radius. Table 4.1, p.53"
+    },
+    "R_out": {
+      "value": 0.060,
+      "units": "m",
+      "description": "Magnet outer radius. Table 4.1, p.53"
+    },
+    "height": {
+      "value": 0.120,
+      "units": "m",
+      "description": "Magnet height. Table 4.1, p.53"
+    },
+    "B_max": {
+      "value": 1.0,
+      "units": "T",
+      "description": "Peak magnetic field at inner radius. Table 4.1, p.53; Eq 6.5"
+    },
+    "magnet_volume_mid_winding": {
+      "value": 1.0692e-3,
+      "units": "m³",
+      "description": "Mid-winding magnetic volume (1069.2 cm³). Most physical estimate. Thesis p.74, Table 5.2"
+    },
+    "magnet_volume_mandrel": {
+      "value": 1.1906e-3,
+      "units": "m³",
+      "description": "Mandrel magnetic volume (1190.6 cm³). Used in published Run 1. Thesis p.73, Table 5.1"
+    }
+  },
+
+  "axion_pickup": {
+    "type": "ring_loop",
+    "description": "Run 6 axion pickup: ring/loop of wire. Thesis p.56, p.103",
+    "radius": {
+      "value": 0.051,
+      "units": "m",
+      "description": "Pickup cylinder radius (same geometry as Runs 2-5). Table 4.1"
+    },
+    "G_V": {
+      "value": 0.022,
+      "units": "dimensionless",
+      "description": "Geometric coupling constant for axion signal, Run 6 (ring pickup). Thesis p.103, Section 6.4.3; flux method from Sec 5.2.2"
+    }
+  },
+
+  "gw_pickup": {
+    "type": "figure8_semicircular",
+    "description": "Run 6 GW pickup: semi-circular figure-8 loop. Thesis p.56-57, Section 6.2",
+    "r_fig8": {
+      "value": 0.045,
+      "units": "m",
+      "description": "Radius of semicircular figure-8 loop. From Fig 6-1 geometry (~inside the toroid, estimated as 0.045m based on magnet inner radius 0.03m + clearance). Thesis Fig 6-1"
+    },
+    "phi_h_optimal": {
+      "value": 1.5707963267948966,
+      "units": "rad",
+      "description": "Optimal azimuthal angle of GW propagation direction (phi_h = pi/2) to maximize h× coupling. Thesis p.99, Section 6.4.1"
+    },
+    "theta_h_optimal": {
+      "value": 1.5707963267948966,
+      "units": "rad",
+      "description": "Optimal inclination angle of GW propagation (theta_h = pi/2). Thesis p.99, Section 6.4.1"
+    }
+  },
+
+  "squid": {
+    "L_in": {
+      "value": 150e-9,
+      "units": "H",
+      "description": "SQUID input inductance. Table 4.1, p.53"
+    },
+    "M_in": {
+      "value": 2.5e-9,
+      "units": "H",
+      "description": "SQUID inductive coupling (mutual inductance). Table 4.1, p.53"
+    },
+    "alpha_S": {
+      "value": 0.7071067811865476,
+      "units": "dimensionless",
+      "description": "SQUID geometric coupling constant alpha_S = 1/sqrt(2). Thesis p.67, Eq 5.4"
+    },
+    "noise_floor_flux": {
+      "value": 6e-7,
+      "units": "Phi_0²/Hz",
+      "description": "SQUID noise floor ~0.6 μΦ₀²/Hz at 4.2K. Thesis p.59"
+    },
+    "operating_temperature": {
+      "value": 0.45,
+      "units": "K",
+      "description": "SQUID operating temperature (MC plate, Run 3+). Thesis p.60"
+    },
+    "flux_to_voltage_gain": {
+      "value": 4.3,
+      "units": "V/Phi_0",
+      "description": "SQUID FLL flux-to-voltage conversion gain for Run 3 (∂V/∂Φ_S = 4.3 V/Φ₀). Thesis p.60"
+    }
+  },
+
+  "readout_circuit": {
+    "L_p": {
+      "value": 800e-9,
+      "units": "H",
+      "description": "Total inductance of readout circuit (pickup + wires). Table 4.1, p.53"
+    },
+    "L_wires": {
+      "value": 0.0,
+      "units": "H",
+      "description": "Parasitic inductance of wires (set to 0 for ideal circuit; real system ~several μH)"
+    }
+  },
+
+  "digitizer": {
+    "sample_rate": {
+      "value": 1e7,
+      "units": "Hz",
+      "description": "ADC sampling rate 10 MS/s. Thesis p.60, Section 4.4"
+    },
+    "nyquist_frequency": {
+      "value": 5e6,
+      "units": "Hz",
+      "description": "Nyquist frequency = sample_rate/2. Thesis p.60"
+    },
+    "voltage_range_pm": {
+      "value": 0.200,
+      "units": "V",
+      "description": "ADC voltage range ±200 mV (Run 6 setting). Thesis p.60"
+    },
+    "noise_floor": {
+      "value": 7e-8,
+      "units": "mV²/Hz",
+      "description": "Digitizer noise floor for ±200mV range (Run 6). Thesis p.60"
+    },
+    "bits": {
+      "value": 8,
+      "units": "bits",
+      "description": "ADC resolution (Alazar 9870, 8-bit). Thesis p.60"
+    }
+  },
+
+  "filters": {
+    "lowpass_cutoff": {
+      "value": 5e6,
+      "units": "Hz",
+      "description": "Low-pass filter cutoff (5 MHz, transition band ~2 MHz). Thesis p.60"
+    },
+    "highpass_cutoff": {
+      "value": 70e3,
+      "units": "Hz",
+      "description": "High-pass filter cutoff (70 kHz, used in Run 6 GW search). Thesis p.60"
+    },
+    "science_band_low": {
+      "value": 1e4,
+      "units": "Hz",
+      "description": "Lower bound of GW science band (10 kHz). Thesis p.60, Section 6.4.1"
+    },
+    "science_band_high": {
+      "value": 3e6,
+      "units": "Hz",
+      "description": "Upper bound of GW science band (3 MHz). Thesis p.60, Section 6.4.1"
+    }
+  },
+
+  "gw_source_template": {
+    "description": "Binary merger template parameters used in Run 6 analysis. Table 6.1, p.98",
+    "M1_solar": {
+      "value": 0.01,
+      "units": "M_sun",
+      "description": "Mass of primary compact object. Table 6.1"
+    },
+    "M2_solar": {
+      "value": 0.01,
+      "units": "M_sun",
+      "description": "Mass of secondary compact object. Table 6.1"
+    },
+    "spin": {
+      "value": 0.0,
+      "units": "dimensionless",
+      "description": "Dimensionless spin (non-spinning). Table 6.1"
+    },
+    "t_coalescence": {
+      "value": 0.001,
+      "units": "s",
+      "description": "Time of coalescence (1 ms). Table 6.1"
+    },
+    "distance_Mpc": {
+      "value": 3.24e-23,
+      "units": "Mpc",
+      "description": "Distance to source (3.24e-23 Mpc = 1 m). Table 6.1 — an extremely nearby hypothetical source for maximum signal"
+    },
+    "inclination": {
+      "value": 0.0,
+      "units": "rad",
+      "description": "Inclination angle of binary orbital plane. Table 6.1"
+    }
+  }
+}

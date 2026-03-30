@@ -1,0 +1,90 @@
+{
+  "_comment": "ABRA Run 3 axion search configuration. SI units. Source: thesis Table 4.1 (p.53), Chapter 5.",
+
+  "detector_name": "ABRA Run 3",
+
+  "magnet": {
+    "R_in": {"value": 0.030, "units": "m", "description": "Magnet inner radius"},
+    "R_out": {"value": 0.060, "units": "m", "description": "Magnet outer radius"},
+    "height": {"value": 0.120, "units": "m", "description": "Magnet height"},
+    "B_max": {"value": 1.0, "units": "T", "description": "Peak magnetic field at inner radius"},
+    "magnet_volume_mid_winding": {"value": 1.0692e-3, "units": "m³", "description": "Mid-winding volume"},
+    "magnet_volume_mandrel": {"value": 1.1906e-3, "units": "m³", "description": "Mandrel volume"}
+  },
+
+  "axion_pickup": {
+    "type": "cylinder",
+    "description": "Runs 2-5: superconducting cylinder pickup for axion detection. Thesis p.56",
+    "radius": {"value": 0.051, "units": "m", "description": "Pickup cylinder radius. Table 4.1"},
+    "height": {"value": 0.10, "units": "m", "description": "Pickup cylinder height. Table 4.1"},
+    "thickness": {"value": 150e-6, "units": "m", "description": "Pickup cylinder thickness. Table 4.1"},
+    "G_V": {
+      "value": 0.031,
+      "units": "dimensionless",
+      "description": "Published geometric coupling constant Run 3. Thesis p.79, Section 5.3.1"
+    },
+    "G_V_recalculated": {
+      "value": 0.023,
+      "units": "dimensionless",
+      "description": "Recalculated G_V estimate for Run 3 using flux method. Thesis p.79"
+    }
+  },
+
+  "squid": {
+    "L_in": {"value": 150e-9, "units": "H", "description": "SQUID input inductance"},
+    "M_in": {"value": 2.5e-9, "units": "H", "description": "SQUID mutual inductance"},
+    "alpha_S": {"value": 0.7071067811865476, "units": "dimensionless", "description": "1/sqrt(2)"},
+    "noise_floor_flux": {"value": 6e-7, "units": "Phi_0²/Hz", "description": "~0.6 μΦ₀²/Hz"},
+    "operating_temperature": {"value": 0.45, "units": "K"},
+    "flux_to_voltage_gain": {
+      "value": 4.3,
+      "units": "V/Phi_0",
+      "description": "Run 3 SQUID FLL gain ∂V/∂Φ_S = 4.3 V/Φ₀. Thesis p.60"
+    }
+  },
+
+  "readout_circuit": {
+    "L_p": {"value": 800e-9, "units": "H", "description": "Total pickup loop inductance"}
+  },
+
+  "digitizer": {
+    "sample_rate": {"value": 1e7, "units": "Hz"},
+    "nyquist_frequency": {"value": 5e6, "units": "Hz"},
+    "voltage_range_pm": {"value": 0.040, "units": "V", "description": "±40mV range, noise ~3.5e-9 mV²/Hz"},
+    "noise_floor": {"value": 3.5e-9, "units": "mV²/Hz"},
+    "bits": {"value": 8, "units": "bits"}
+  },
+
+  "filters": {
+    "lowpass_cutoff": {"value": 5e6, "units": "Hz"},
+    "highpass_cutoff": {"value": 1e4, "units": "Hz", "description": "10 kHz HPF used in Run 3"},
+    "science_band_low": {"value": 75e3, "units": "Hz", "description": "~75 kHz (0.31 neV axion mass)"},
+    "science_band_high": {"value": 2e6, "units": "Hz", "description": "~2 MHz (8 neV axion mass)"}
+  },
+
+  "axion_params": {
+    "rho_DM": {
+      "value": 0.4,
+      "units": "GeV/cm³",
+      "description": "Local dark matter density. Thesis p.67, Eq 5.1"
+    },
+    "v0_shm": {
+      "value": 220e3,
+      "units": "m/s",
+      "description": "Velocity dispersion of DM in the Standard Halo Model (v₀=220 km/s). Thesis p.68"
+    }
+  },
+
+  "daq": {
+    "psd_segment_duration": {
+      "value": 10.0,
+      "units": "s",
+      "description": "Length of each segment for F_10M PSD. Thesis p.63-64"
+    },
+    "n_avg_F10M": {
+      "value": 80,
+      "units": "dimensionless",
+      "description": "Number of PSDs averaged for F_10M (~800s). Thesis p.64"
+    }
+  }
+}
